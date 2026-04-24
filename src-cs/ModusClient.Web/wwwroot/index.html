@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Modus Client Web</title>
+    <link rel="stylesheet" href="/app.css" />
+    <script defer src="/app.js"></script>
+</head>
+<body>
+    <div class="site-shell">
+        <header class="hero">
+            <div>
+                <p class="eyebrow">Single protocol session</p>
+                <h1>Modus Client Web</h1>
+                <p class="hero-copy">Interfaccia browser per ascoltare connessioni socket in ingresso dagli apparati sul territorio e inviare richieste dopo la connessione.</p>
+            </div>
+            <div class="status-card">
+                <span class="status-label">Stato sessione</span>
+                <strong id="sessionMessage">Pronto.</strong>
+                <span id="sessionChip" class="status-chip status-chip--idle">Disconnesso</span>
+            </div>
+        </header>
+
+        <main class="workspace">
+            <aside class="panel form-panel">
+                <div class="panel-head">
+                    <h2>Listener</h2>
+                    <span>Socket in ingresso</span>
+                </div>
+
+                <label for="protocol">Protocollo</label>
+                <select id="protocol" class="field">
+                    <option value="Genius">Genius</option>
+                    <option value="Dlms">DLMS</option>
+                    <option value="Modbus">Modbus</option>
+                    <option value="Ctr">CTR</option>
+                </select>
+
+                <label for="port">Listener port</label>
+                <input id="port" class="field" type="number" value="4059" />
+
+                <label for="timeoutMs">Timeout ms</label>
+                <input id="timeoutMs" class="field" type="number" value="2000" />
+
+                <div class="actions">
+                    <button id="startButton" class="action primary" type="button">Start listener</button>
+                    <button id="stopButton" class="action" type="button">Stop listener</button>
+                    <button id="readButton" class="action accent" type="button">Read Values</button>
+                </div>
+            </aside>
+
+            <section class="content-panel">
+                <div class="stats-grid">
+                    <article class="panel stat-card">
+                        <span>Protocollo attivo</span>
+                        <strong id="activeProtocol">Nessuno</strong>
+                    </article>
+                    <article class="panel stat-card">
+                        <span>Sessione</span>
+                        <strong id="connectionState">Inattiva</strong>
+                    </article>
+                    <article class="panel stat-card">
+                        <span>Listener socket</span>
+                        <strong id="socketTargetState">-</strong>
+                    </article>
+                    <article class="panel stat-card">
+                        <span>Remote endpoint</span>
+                        <strong id="remoteEndpointState">-</strong>
+                    </article>
+                </div>
+
+                <article class="panel values-panel">
+                    <div class="panel-head">
+                        <h2>Valori istantanei</h2>
+                        <span>Read-only</span>
+                    </div>
+                    <pre id="instantValues">Nessun dato letto.</pre>
+                </article>
+
+                <div class="logs-grid">
+                    <article class="panel log-panel">
+                        <div class="panel-head">
+                            <h2>Tx</h2>
+                            <span>Comandi inviati</span>
+                        </div>
+                        <pre id="txLog">Nessun comando trasmesso.</pre>
+                    </article>
+                    <article class="panel log-panel">
+                        <div class="panel-head">
+                            <h2>Rx</h2>
+                            <span>Risposte ricevute</span>
+                        </div>
+                        <pre id="rxLog">Nessuna risposta ricevuta.</pre>
+                    </article>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

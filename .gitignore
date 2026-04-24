@@ -1,0 +1,12 @@
+bin/
+obj/
+**/bin/
+**/obj/
+*.log
+.dotnet-home/
+build/
+publish/
+*.user
+*.suo
+*.cache
+*.db
